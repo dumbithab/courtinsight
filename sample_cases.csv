@@ -1,0 +1,49 @@
+case_number,case_title,court_name,filing_date,case_type,case_status,priority,description
+CRL/2018/0001,Khan vs. Greenfield Traders,Delhi High Court,2018-05-21,Criminal,Pending,Medium,Complaint of cheque dishonour under the Negotiable Instruments Act.
+WRP/2018/0001,Gupta vs. Nair,"City Civil Court, Bengaluru",2018-07-09,Constitutional,Disposed,Medium,Writ petition against an administrative order.
+PRO/2018/0001,Menon vs. Greenfield Traders,"District Court, Pune",2018-12-29,Property,Pending,High,Dispute over boundary and ownership of a residential plot.
+CIV/2019/0001,Fernandes vs. Fernandes,"Sessions Court, Mumbai",2019-04-30,Civil,Disposed,High,Suit for compensation after breach of agreement.
+CRL/2019/0001,Das vs. Silverline Motors,Karnataka High Court,2019-08-09,Criminal,Pending,Medium,Complaint of cheque dishonour under the Negotiable Instruments Act.
+PRO/2019/0001,Reddy vs. Silverline Motors,Bombay High Court,2019-10-18,Property,Pending,High,Tenant eviction and unpaid rent claim.
+PRO/2020/0001,Khan vs. Gupta,Delhi High Court,2020-01-24,Property,Pending,Medium,Dispute over boundary and ownership of a residential plot.
+WRP/2020/0002,Menon vs. Menon,Bombay High Court,2020-08-03,Constitutional,Pending,Medium,Petition seeking review of a licence cancellation.
+COM/2020/0001,Fernandes vs. Fernandes,Delhi High Court,2020-08-14,Commercial,Disposed,Low,Supply contract dispute between two companies.
+WRP/2020/0001,Gupta vs. Kaveri Agro Foods,Madras High Court,2020-09-27,Constitutional,Pending,Low,Petition seeking review of a licence cancellation.
+COM/2020/0002,Reddy vs. Meridian Builders,Madras High Court,2020-12-25,Commercial,Pending,High,Claim for delayed delivery of goods.
+TAX/2021/0001,Singh vs. Fernandes,Karnataka High Court,2021-02-08,Tax,Disposed,Low,Appeal against a tax assessment order.
+FAM/2021/0001,Joshi vs. Patel,Madras High Court,2021-02-24,Family,Disposed,Low,Petition for child custody and maintenance.
+PRO/2021/0001,Menon vs. Singh,Delhi High Court,2021-03-09,Property,Disposed,High,Dispute over boundary and ownership of a residential plot.
+CON/2021/0001,Menon vs. Harbour Light Estates,Bombay High Court,2021-05-08,Consumer,Pending,Low,Complaint about a defective appliance and refused refund.
+TAX/2021/0002,Joshi vs. Fernandes,"Family Court, Hyderabad",2021-12-23,Tax,Pending,High,Dispute on input tax credit.
+CON/2022/0001,Khan vs. Gupta,"District Court, Pune",2022-02-03,Consumer,Pending,High,Insurance claim rejected without reason.
+LAB/2022/0001,Fernandes vs. Meridian Builders,Bombay High Court,2022-03-12,Labour,Pending,Medium,Dispute about provident fund contributions.
+CON/2022/0002,Khan vs. Kaveri Agro Foods,"City Civil Court, Bengaluru",2022-04-27,Consumer,Pending,Low,Insurance claim rejected without reason.
+CIV/2022/0001,Reddy vs. Kaveri Agro Foods,Bombay High Court,2022-06-23,Civil,Pending,Medium,Suit for compensation after breach of agreement.
+CRL/2022/0001,Gupta vs. Meridian Builders,Delhi High Court,2022-06-26,Criminal,Pending,Low,Bail hearing in a property fraud complaint.
+FAM/2022/0001,Khan vs. Sharma,Karnataka High Court,2022-09-04,Family,Disposed,Low,Mutual consent divorce petition.
+CRL/2022/0002,Singh vs. Fernandes,Karnataka High Court,2022-11-02,Criminal,Pending,Medium,Complaint of cheque dishonour under the Negotiable Instruments Act.
+LAB/2023/0001,Patel vs. Harbour Light Estates,"District Court, Pune",2023-01-01,Labour,Pending,Medium,Dispute about provident fund contributions.
+PRO/2023/0001,Menon vs. Bluepeak Logistics,Madras High Court,2023-03-28,Property,Disposed,Medium,Dispute over boundary and ownership of a residential plot.
+LAB/2023/0002,Iyer vs. Sharma,Delhi High Court,2023-05-05,Labour,Pending,Low,Wrongful termination and unpaid wages.
+COM/2023/0001,Sharma vs. Harbour Light Estates,Karnataka High Court,2023-05-09,Commercial,Pending,High,Supply contract dispute between two companies.
+CRL/2023/0002,Patel vs. Bluepeak Logistics,Madras High Court,2023-09-17,Criminal,Pending,Medium,Complaint of cheque dishonour under the Negotiable Instruments Act.
+CON/2023/0001,Singh vs. Kaveri Agro Foods,Karnataka High Court,2023-09-22,Consumer,Disposed,Medium,Complaint about a defective appliance and refused refund.
+CRL/2023/0001,Gupta vs. Das,Delhi High Court,2023-11-18,Criminal,Pending,High,Complaint of cheque dishonour under the Negotiable Instruments Act.
+COM/2024/0001,Fernandes vs. Silverline Motors,"Family Court, Hyderabad",2024-04-19,Commercial,Disposed,Low,Supply contract dispute between two companies.
+FAM/2024/0001,Sharma vs. Harbour Light Estates,"District Court, Pune",2024-05-15,Family,Pending,Medium,Petition for child custody and maintenance.
+CON/2024/0001,Menon vs. Fernandes,Karnataka High Court,2024-07-23,Consumer,Pending,High,Insurance claim rejected without reason.
+CIV/2024/0001,Menon vs. Fernandes,"City Civil Court, Bengaluru",2024-08-02,Civil,Pending,High,Suit for compensation after breach of agreement.
+CON/2024/0002,Reddy vs. Patel,"Sessions Court, Mumbai",2024-12-05,Consumer,Pending,Medium,Insurance claim rejected without reason.
+PRO/2024/0001,Menon vs. Gupta,Madras High Court,2024-12-25,Property,Pending,High,Tenant eviction and unpaid rent claim.
+CIV/2025/0001,Joshi vs. Lotus Infra Projects,"District Court, Pune",2025-03-23,Civil,Disposed,High,Suit for compensation after breach of agreement.
+LAB/2025/0002,Patel vs. Harbour Light Estates,Madras High Court,2025-04-08,Labour,Disposed,Medium,Wrongful termination and unpaid wages.
+WRP/2025/0002,Reddy vs. Patel,Madras High Court,2025-09-17,Constitutional,Pending,High,Writ petition against an administrative order.
+WRP/2025/0001,Das vs. Harbour Light Estates,Karnataka High Court,2025-11-25,Constitutional,Disposed,Low,Petition seeking review of a licence cancellation.
+LAB/2025/0001,Singh vs. Sunrise Textile Mills,"City Civil Court, Bengaluru",2025-11-26,Labour,Disposed,Low,Dispute about provident fund contributions.
+TAX/2025/0001,Patel vs. Menon,"City Civil Court, Bengaluru",2025-12-27,Tax,Pending,Low,Appeal against a tax assessment order.
+CIV/2026/0001,Iyer vs. Greenfield Traders,Madras High Court,2026-02-11,Civil,Pending,Medium,Dispute over recovery of a pending payment.
+FAM/2026/0001,Nair vs. Bluepeak Logistics,"Sessions Court, Mumbai",2026-04-01,Family,Pending,Low,Petition for child custody and maintenance.
+COM/2026/0001,Reddy vs. Silverline Motors,"District Court, Pune",2026-04-30,Commercial,Pending,High,Claim for delayed delivery of goods.
+WRP/2026/0001,Sharma vs. Singh,"District Court, Pune",2026-09-29,Constitutional,Disposed,Low,Petition seeking review of a licence cancellation.
+PRO/2026/0001,Joshi vs. Joshi,Karnataka High Court,2026-10-24,Property,Pending,Medium,Dispute over boundary and ownership of a residential plot.
+COM/2026/0002,Joshi vs. Menon,Karnataka High Court,2026-11-24,Commercial,Pending,High,Supply contract dispute between two companies.
