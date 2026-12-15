@@ -1,0 +1,11 @@
+# Forces the blue and white light theme (put this file inside a folder named .streamlit)
+[theme]
+base = "light"
+primaryColor = "#1F5FA8"
+backgroundColor = "#F4F8FD"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#12263F"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
