@@ -46,6 +46,41 @@ def save_hearings(df):
     return len(good), len(df) - len(good)
 
 
+def demo_query(rows=None):
+    """Remembers which hearing details are invented demo values."""
+    con = sqlite3.connect(AI_DB)
+    try:
+        with con:
+            con.execute("CREATE TABLE IF NOT EXISTS demo(case_number TEXT PRIMARY KEY, last_hearing_date TEXT, adjournments INTEGER)")
+            if rows is not None:
+                con.executemany("INSERT OR REPLACE INTO demo VALUES(?,?,?)", rows)
+            else:
+                return pd.read_sql_query("SELECT * FROM demo", con)
+    finally:
+        con.close()
+
+
+def load_demo_hearings():
+    """Fill invented values for pending cases that have none. Saved entries are kept."""
+    cases = pending_cases()
+    g, rows = np.random.default_rng(7), []
+    for r in cases[cases.last_hearing_date.isna()].itertuples():
+        age = int(r.case_age_days) if pd.notna(r.case_age_days) else -1
+        if age >= 0:
+            heard = date.today() - pd.Timedelta(days=int(g.integers(0, min(age, 500) + 1)))
+            rows.append((r.case_number, heard.isoformat(), int(g.integers(0, 25))))
+    query("INSERT OR REPLACE INTO hearings VALUES(?,?,?)", rows)
+    demo_query(rows)
+    return len(rows)
+
+
+def warn_demo():
+    keys = ["case_number", "last_hearing_date", "adjournments"]
+    n = len(query("SELECT * FROM hearings").merge(demo_query(), on=keys).merge(pending_cases()[["case_number"]]))
+    if n:
+        st.warning(f"{n} pending case(s) use invented demo hearing details.")
+
+
 def add_features(df, as_of):
     out = df.copy()
     filed = pd.to_datetime(out.filing_date, errors="coerce")
@@ -109,14 +144,24 @@ def predict(model):
     return df.sort_values("score", ascending=False)
 
 
+@st.cache_resource(show_spinner="Training the demonstration model...")
+def demo_model():
+    return (*train(synthetic_data()), "Synthetic demonstration data")
+
+
 def current():
-    """Fresh predictions for the latest database records, or None if no model is trained."""
-    return predict(st.session_state["model"][0]) if "model" in st.session_state else None
+    """Fresh predictions; trains on synthetic data automatically if nothing else was trained."""
+    if "model" not in st.session_state:
+        st.session_state["model"] = demo_model()
+    return predict(st.session_state["model"][0])
 
 
 def ai_page(ui):
     ui["page_header"]("🔮", "AI Prediction", "Random Forest estimate of delay risk. Not a legal decision or a hearing date.")
     st.subheader("1. Hearing details")
+    if st.button("Fill missing details with demo values"):
+        st.session_state.pop("hearing_editor", None)
+        st.success(f"Added invented details for {load_demo_hearings()} case(s).")
     cases = pending_cases()
     if cases.empty:
         st.info("No pending cases. Add them in Update Database.")
@@ -154,9 +199,7 @@ def ai_page(ui):
         except ValueError as e:
             st.session_state.pop("model", None)
             st.error(str(e))
-    if "model" not in st.session_state:
-        st.info("No model trained yet, so no predictions are shown.")
-        return
+    current()
     _, scores, matrix, used = st.session_state["model"]
     st.caption(f"Trained on: {used}. Tested on 25% held-out rows.")
     for col, (name, value) in zip(st.columns(3), scores.items()):
@@ -165,6 +208,7 @@ def ai_page(ui):
 
     st.subheader("3. Predictions")
     df = current()
+    warn_demo()
     if df.empty:
         st.info("No pending case has complete hearing details.")
         return
@@ -177,8 +221,9 @@ def ai_page(ui):
 def priority_page(ui):
     ui["page_header"]("🎯", "Case Prioritization", "Pending cases, most urgent first.")
     df = current()
-    if df is None or df.empty:
-        st.info("Train the model and save hearing details on the AI Prediction page first.")
+    warn_demo()
+    if df.empty:
+        st.info("Add hearing details on the AI Prediction page first.")
         return
     if st.session_state["model"][3].startswith("Synthetic"):
         st.warning("Based on synthetic training data. For demonstration only.")
@@ -311,8 +356,9 @@ def build_pages(ui):
         ui["show_dashboard"]()
         ui["section_title"]("AI delay risk (pending cases)")
         df = current()
-        if df is None or df.empty:
-            st.info("Train the model on the AI Prediction page to see risk counts.")
+        warn_demo()
+        if df.empty:
+            st.info("Add hearing details on the AI Prediction page to see risk counts.")
             return
         for col, level in zip(st.columns(3), LEVELS):
             col.metric(f"{level} risk", int((df.predicted_risk == level).sum()))
