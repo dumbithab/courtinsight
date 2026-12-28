@@ -8,7 +8,12 @@ Files in this project:
   requirements.txt  libraries to install
   sample_cases.csv  fictional sample data
 """
+import altair as alt
+import pandas as pd
+import streamlit as st
 
+import database
+import modules      # ADD THIS LINE
 import html
 import sqlite3
 from datetime import date, datetime
