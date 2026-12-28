@@ -227,9 +227,34 @@ def benchmark(records, cores, work):
     return t_seq, t_par, len(batches), seq == par
 
 
+def large_file_summary(source, size=50000):
+    """Count records chunk by chunk, so the whole file is never in memory at once."""
+    totals, rows, chunks = [], 0, 0
+    for chunk in pd.read_csv(source, usecols=["case_type", "case_status"], chunksize=size):
+        totals.append(chunk.value_counts(["case_type", "case_status"]))
+        rows, chunks = rows + len(chunk), chunks + 1
+    table = pd.concat(totals).groupby(level=[0, 1]).sum().rename("cases").reset_index()
+    return table, rows, chunks
+
+
+def large_data_section():
+    st.subheader("Large-scale court data processing")
+    f = st.file_uploader("Large CSV with case_type and case_status columns", type="csv", key="big_csv")
+    if f and st.button("Process in chunks"):
+        try:
+            start = time.perf_counter()
+            table, rows, chunks = large_file_summary(f)
+            st.success(f"{rows:,} rows processed in {chunks} chunk(s), {time.perf_counter() - start:.2f} s.")
+            st.dataframe(table, hide_index=True)
+        except ValueError as error:
+            st.error(f"Could not read the file: {error}")
+
+
 def hpc_page(ui):
     ui["page_header"]("⚡", "HPC Performance", "Sequential and parallel processing, timed on this machine.")
     cpus = os.cpu_count() or 1
+    large_data_section()
+    st.subheader("Sequential and parallel comparison")
     st.write(f"Logical CPU cores reported: **{cpus}**")
     n = st.select_slider("Records", [1000, 10000, 50000, 100000, 200000], 50000)
     work = st.select_slider("Work per record", [50, 200, 500, 1000], 200)
