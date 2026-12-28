@@ -8,12 +8,6 @@ Files in this project:
   requirements.txt  libraries to install
   sample_cases.csv  fictional sample data
 """
-import altair as alt
-import pandas as pd
-import streamlit as st
-
-import database
-import modules      # ADD THIS LINE
 import html
 import sqlite3
 from datetime import date, datetime
@@ -23,6 +17,7 @@ import pandas as pd
 import streamlit as st
 
 import database
+import modules
 
 # ======================================================================
 # 1. STYLING (HTML and CSS)
@@ -349,8 +344,7 @@ def show_home():
                 <div class="ci-hero-name">CourtInsight</div>
             </div>
             <div class="ci-hero-title">AI-Based Court Case Delay Analysis and Prioritization</div>
-            <p class="ci-hero-sub">A court case management and analytics dashboard that builds the data
-            foundation for AI-driven delay prediction and case prioritization on High-Performance Computing.</p>
+            <p class="ci-hero-sub">A court case management and analytics dashboard with AI delay-risk prediction, case prioritization and High-Performance Computing analysis.</p>
             <div class="ci-chips">
                 <span>Domain: Artificial Intelligence in HPC</span>
                 <span>Python</span><span>Streamlit</span><span>SQLite</span>
@@ -366,9 +360,9 @@ def show_home():
     )
     st.write(
         "CourtInsight provides that foundation. Court staff or analysts can record cases, keep them "
-        "permanently in a database and see the state of the docket at a glance. In later phases, AI "
-        "models will estimate delays and suggest which cases need attention first, and High-Performance "
-        "Computing (HPC) will be used to run these models on very large collections of court data."
+        "permanently in a database and see the state of the docket at a glance. AI "
+        "models estimate delay risk and order cases for attention, and parallel "
+        "processing is measured and used to study large workloads."
     )
 
     section_title("Project objectives")
@@ -403,8 +397,8 @@ def show_home():
          "text": "Each record is checked, duplicate case numbers are rejected and the rest is saved in SQLite."},
         {"step": "Step 3", "title": "Analyse",
          "text": "The dashboard counts and charts are calculated live from the database."},
-        {"step": "Step 4", "title": "Predict and prioritise (future)",
-         "text": "AI and HPC modules will be added on top of the stored data."},
+        {"step": "Step 4", "title": "Predict and prioritise",
+         "text": "AI prediction, priority ranking and HPC timing use the stored data."},
     ])
 
     section_title("Current status")
@@ -412,22 +406,16 @@ def show_home():
         ("Home page", "done", "Implemented"),
         ("Dashboard with live statistics and charts", "done", "Implemented"),
         ("Update Database: add, edit, delete, CSV upload", "done", "Implemented"),
-        ("AI-based court delay prediction", "future", "Future development"),
-        ("Case prioritization", "future", "Future development"),
-        ("High-Performance Computing", "future", "Future development"),
-        ("Large-scale court data processing", "future", "Future development"),
+        ("AI-based court delay prediction", "done", "Implemented"),
+        ("Case prioritization", "done", "Implemented"),
+        ("High-Performance Computing", "done", "Implemented"),
+        ("Large-scale court data processing", "done", "Implemented"),
     ]
     body = "".join(f"<tr><td>{name}</td><td>{badge(label, kind)}</td></tr>" for name, kind, label in rows)
     render_html(f'<table class="ci-table"><tr><th>Module</th><th>Status</th></tr>{body}</table>')
 
     section_title("Future scope")
     info_cards([
-        {"icon": "⏱️", "title": "Delay prediction",
-         "text": "Train and evaluate models that estimate how long a case is likely to take."},
-        {"icon": "🎯", "title": "Priority scoring",
-         "text": "Suggest an explainable priority for each case instead of setting it only by hand."},
-        {"icon": "🧮", "title": "Parallel processing",
-         "text": "Use multiple CPU cores, clusters or GPUs to process court data faster."},
         {"icon": "🧾", "title": "Richer case data",
          "text": "Add disposal dates, hearing history and judge or bench details."},
         {"icon": "🏛️", "title": "Larger database",
@@ -809,12 +797,7 @@ except sqlite3.Error as error:
     st.stop()
 
 # Sidebar navigation: page name -> function that draws the page
-PAGES = {
-    "🏠  Home": show_home,
-    "📊  Dashboard": show_dashboard,
-    "🗂️  Update Database": show_update_database,
-    "🤖  AI & HPC Modules": show_ai_modules,
-}
+PAGES = modules.build_pages(globals())
 
 with st.sidebar:
     sidebar_brand()
